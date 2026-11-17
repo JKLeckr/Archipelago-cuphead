@@ -1,3 +1,5 @@
+# .gitignore
+
 .idea
 .vscode
 
@@ -18,6 +20,9 @@ map.md
 
 # Generated JSON Schemas
 *.generated.schema.json
+
+# Generated Archipelago Manifest JSON
+/archipelago.json
 
 setups
 build
@@ -121,6 +126,7 @@ venv.bak/
 *.code-workspace
 shell.nix
 /*.bat
+/*.sh
 
 # Ruff
 .ruff_cache/
