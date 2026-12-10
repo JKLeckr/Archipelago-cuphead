@@ -16,7 +16,7 @@ import-not-found = "error"
 possibly-unresolved-reference = "warn"
 
 [environment]
-python-version = "3.11"
+python-version = "3.12"
 python-platform = "win32"
 extra-paths = ["../../typings"]
 root = ["../.."]
