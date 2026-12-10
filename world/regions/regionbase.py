@@ -2,8 +2,7 @@
 ### SPDX-License-Identifier: MPL-2.0
 
 from enum import IntEnum, IntFlag
-
-from typing_extensions import override
+from typing import override
 
 from ..rules.dep import Dep, deps
 

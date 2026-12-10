@@ -3,19 +3,16 @@
 
 from collections.abc import Iterable
 from enum import IntEnum, IntFlag
-from typing import Any, Generic, Self, TypeVar
-
-from typing_extensions import override
+from typing import Any, Generic, Self, TypeVar, override
 
 from Options import Choice, NumericOption, Option, OptionDict, OptionError, Range, Toggle, Visibility
 
 from . import _levelset
 
-T = TypeVar("T")
 TEnum = TypeVar("TEnum", bound=IntEnum)
 TFlag = TypeVar("TFlag", bound=IntFlag)
 
-class EnumOption(Generic[TEnum]):
+class EnumOption(Generic[TEnum]):  # noqa: UP046  # FIXME: Fix this
     value: int
     enum_type: type[TEnum]
 
@@ -29,7 +26,7 @@ class EnumOption(Generic[TEnum]):
         """enum value"""
         self.value = int(value)
 
-class FlagOption(Generic[TFlag]):
+class FlagOption(Generic[TFlag]):  # noqa: UP046
     value: int
     flag_type: type[TFlag]
 
@@ -68,7 +65,7 @@ class ChoiceEx(Choice):
             return cls(cls.random_value)
         return super().from_text(text)
 
-class ConstOption(Option[Any], Generic[T]):
+class ConstOption[T](Option[Any]):
     value: T
     default: Any = 0  # ty: ignore[incompatible-attribute-override]  # pyrefly: ignore[bad-override]
     visibility = Visibility.none

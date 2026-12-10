@@ -3,9 +3,7 @@
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Self
-
-from typing_extensions import override
+from typing import TYPE_CHECKING, Any, Self, override
 
 from BaseClasses import CollectionState
 from NetUtils import JSONMessagePart

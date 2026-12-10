@@ -4,9 +4,7 @@
 # ty: ignore[conflicting-metaclass]
 
 from collections.abc import Mapping
-from typing import Any
-
-from typing_extensions import override
+from typing import Any, override
 
 from Options import Choice, FreeText, OptionSet, Range, Visibility
 

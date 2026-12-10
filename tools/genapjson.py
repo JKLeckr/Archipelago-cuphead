@@ -14,9 +14,7 @@ import json
 from collections import OrderedDict
 from collections.abc import Generator
 from os import path
-from typing import Any
-
-from typing_extensions import override
+from typing import Any, override
 
 APWORLD_ROOT_FILE: str = "__init__.py"
 APWORLD_FVER_MOD: str = "fver"
@@ -173,6 +171,11 @@ def main() -> None:
     parser.add_argument("-c", "--classname", default=APWORLD_CLASS, help="Name of the APWorld class")
     parser.add_argument("-o", "--output", default=None, help="Output file")
     parser.add_argument("-m", "--match-version", default=None, help="Version parsed must match this version")
+    parser.add_argument(
+            "-t", "--template-json",
+            action="store_true",
+            help="Generate a template JSON instead which only includes specific fields"
+        )
     parser.add_argument("--ignore-version-postfix", action="store_true", help="Ignore the postfix when matching version")  # noqa: E501
 
     args = parser.parse_args()
@@ -198,7 +201,7 @@ def main() -> None:
     njson: OrderedDict[str, FieldTypes] = OrderedDict([
         ("version", 7),
         ("compatible_version", 7),
-    ])
+    ]) if not args.template_json else OrderedDict([])
     for k, v in _values.items():
         if k.startswith("_"):
             continue

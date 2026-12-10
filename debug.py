@@ -2,7 +2,7 @@
 ### SPDX-License-Identifier: MPL-2.0
 
 from collections.abc import Iterable
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING
 
 import Utils
 from BaseClasses import Region
@@ -15,9 +15,7 @@ from .world.locations.locationdefs import locations_all
 if TYPE_CHECKING:
     from . import CupheadWorld
 
-T = TypeVar("T")
-
-def test_duplicates(ls: Iterable[T]) -> int:
+def test_duplicates[T](ls: Iterable[T]) -> int:
     seen: set[T] = set()
     dups: list[T] = []
     for x in ls:
@@ -29,11 +27,11 @@ def test_duplicates(ls: Iterable[T]) -> int:
     print("Total Duplicates: "+str(len(dups)))
     return len(dups)
 
-def print_list_each_line(ls: Iterable[T]) -> None:
+def print_list_each_line[T](ls: Iterable[T]) -> None:
     for item in ls:
         print(item)
 
-def print_list(ls: Iterable[T]) -> None:
+def print_list[T](ls: Iterable[T]) -> None:
     print(format_list(ls))
 
 def print_locations(world: World) -> None:

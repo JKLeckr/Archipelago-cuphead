@@ -1,9 +1,7 @@
 ### Copyright 2025-2026 JKLeckr
 ### SPDX-License-Identifier: MPL-2.0
 
-from typing import ClassVar
-
-from typing_extensions import override
+from typing import ClassVar, override
 
 from test.bases import WorldTestBase
 

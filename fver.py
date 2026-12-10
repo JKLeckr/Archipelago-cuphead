@@ -1,9 +1,7 @@
 ### Copyright 2025-2026 JKLeckr
 ### SPDX-License-Identifier: MPL-2.0
 
-from typing import Self
-
-from typing_extensions import override
+from typing import Self, override
 
 
 class FVersion:

@@ -3,9 +3,7 @@
 
 # ty: ignore[conflicting-metaclass]
 
-from typing import Any, ClassVar, Self
-
-from typing_extensions import override
+from typing import Any, ClassVar, Self, override
 
 from Options import FreeText, Option, Range, Visibility
 

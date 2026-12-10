@@ -2,8 +2,7 @@
 ### SPDX-License-Identifier: MPL-2.0
 
 from dataclasses import dataclass
-
-from typing_extensions import override
+from typing import override
 
 from rule_builder.rules import Rule
 

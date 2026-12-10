@@ -2,9 +2,7 @@
 ### SPDX-License-Identifier: MPL-2.0
 
 from collections.abc import Collection
-from typing import Any, ClassVar, TextIO
-
-from typing_extensions import override
+from typing import Any, ClassVar, TextIO, override
 
 from BaseClasses import CollectionState, Item, ItemClassification, MultiWorld, Tutorial
 from Options import Option, PerGameCommonOptions

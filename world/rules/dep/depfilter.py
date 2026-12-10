@@ -2,9 +2,7 @@
 ### SPDX-License-Identifier: MPL-2.0
 
 import dataclasses
-from typing import Any, Self, cast
-
-from typing_extensions import override
+from typing import Any, Self, cast, override
 
 from Options import CommonOptions
 from rule_builder.options import OptionFilter

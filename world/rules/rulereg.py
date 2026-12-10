@@ -3,9 +3,7 @@
 
 from dataclasses import dataclass
 from enum import IntEnum
-from typing import TYPE_CHECKING, Any, NamedTuple
-
-from typing_extensions import override
+from typing import TYPE_CHECKING, Any, NamedTuple, override
 
 from BaseClasses import Entrance, Location
 from rule_builder.rules import And, Has, Or, Rule

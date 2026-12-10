@@ -2,18 +2,16 @@
 ### SPDX-License-Identifier: MPL-2.0
 
 from collections.abc import Iterable
-from typing import TypeVar
 
-T = TypeVar("T")
 
-def count_in_list(e: T, ls: Iterable[T]) -> int:
+def count_in_list[T](e: T, ls: Iterable[T]) -> int:
     count = 0
     for el in ls:
         if el == e:
             count += 1
     return count
 
-def format_list(
+def format_list[T](
     ls: Iterable[T],
     ls_start: str = "[",
     ls_end: str = "]",
@@ -32,7 +30,7 @@ def format_list(
     res += ls_end
     return res
 
-def scrub_list(a: list[T], b: Iterable[T], debug: bool = False) -> list[T]:
+def scrub_list[T](a: list[T], b: Iterable[T], debug: bool = False) -> list[T]:
     newlist: list[T] = []
     for item in a:
         if item in b:
