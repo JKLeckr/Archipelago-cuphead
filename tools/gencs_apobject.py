@@ -3,18 +3,17 @@
 ### Copyright 2025-2026 JKLeckr
 ### SPDX-License-Identifier: MPL-2.0
 
-# ty: ignore[deprecated] TODO: will fix this later.
-
 """
 gencs_apobject.py - Generate an APObject.cs file that contains all the location
                     and item ids used by the client.
 """
-
 import argparse
 import importlib.util
 import os
 import sys
 import typing
+from importlib.machinery import ModuleSpec
+from types import ModuleType
 
 if typing.TYPE_CHECKING:
     from ..world.items.itembase import ItemData
@@ -47,6 +46,15 @@ WORLD_MOD_PATH = os.path.join(WORLD_MOD, "__init__.py")
 OUTPUT_DIR = os.path.join(THIS_DIR, "output")
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "APObject.cs")
 
+def _load_module(spec: ModuleSpec) -> ModuleType | None:
+    _mod = importlib.util.module_from_spec(spec)
+    if spec.loader is not None and _mod is not None:
+        sys.modules[spec.name] = _mod
+        spec.loader.exec_module(_mod)
+        return _mod
+    print(f"Failed to load '{spec.name}'")
+    return None
+
 def main() -> None:
     _fate_desc = (f"that files will be read from '{ROOT_DIR}'."
         " This directory must be the Archipelago root directory!"
@@ -71,28 +79,28 @@ def main() -> None:
     sys.path.insert(0, ROOT_DIR)
 
     _wspec = importlib.util.spec_from_file_location(WORLD_MOD, WORLD_MOD_PATH)
-    _world = _wspec.loader.load_module(WORLD_MOD) if _wspec and _wspec.loader else None
+    _world = _load_module(_wspec) if _wspec else None
 
     _ispec = importlib.util.find_spec(ITEMS_MOD, package=WORLD_MOD)
-    _items = _ispec.loader.load_module(ITEMS_MOD_PATH) if _ispec and _ispec.loader else None
+    _items = _load_module(_ispec) if _ispec else None
     _ibspec = importlib.util.find_spec(ITEMBASE_MOD, package=ITEMS_MOD_PATH)
-    _itembase = _ibspec.loader.load_module(ITEMBASE_MOD_PATH) if _ibspec and _ibspec.loader else None
+    _itembase = _load_module(_ibspec) if _ibspec else None
     _idspec = importlib.util.find_spec(ITEMDEFS_MOD, package=ITEMS_MOD_PATH)
-    _itemdefs = _idspec.loader.load_module(ITEMDEFS_MOD_PATH) if _idspec and _idspec.loader else None
+    _itemdefs = _load_module(_idspec) if _idspec else None
 
     _lspec = importlib.util.find_spec(LOCATIONS_MOD, package=WORLD_MOD)
-    _locations = _lspec.loader.load_module(LOCATIONS_MOD_PATH) if _lspec and _lspec.loader else None
+    _locations = _load_module(_lspec) if _lspec else None
     _lbspec = importlib.util.find_spec(LOCATIONBASE_MOD, package=LOCATIONS_MOD_PATH)
-    _locationbase = _lbspec.loader.load_module(LOCATIONBASE_MOD_PATH) if _lbspec and _lbspec.loader else None
+    _locationbase = _load_module(_lbspec) if _lbspec else None
     _ldspec = importlib.util.find_spec(LOCATIONDEFS_MOD, package=LOCATIONS_MOD_PATH)
-    _locationdefs = _ldspec.loader.load_module(LOCATIONDEFS_MOD_PATH) if _ldspec and _ldspec.loader else None
+    _locationdefs = _load_module(_ldspec) if _ldspec else None
 
     _nspec = importlib.util.find_spec(NAMES_MOD, package=WORLD_MOD)
-    _names = _nspec.loader.load_module(NAMES_MOD_PATH) if _nspec and _nspec.loader else None
+    _names = _load_module(_nspec) if _nspec else None
     _inspec = importlib.util.find_spec(ITEM_NAMES_MOD, package=NAMES_MOD_PATH)
-    _inames = _inspec.loader.load_module(ITEM_NAMES_MOD_PATH) if _inspec and _inspec.loader else None
+    _inames = _load_module(_inspec) if _inspec else None
     _lnspec = importlib.util.find_spec(LOCATION_NAMES_MOD, package=NAMES_MOD_PATH)
-    _lnames = _lnspec.loader.load_module(LOCATION_NAMES_MOD_PATH) if _lnspec and _lnspec.loader else None
+    _lnames = _load_module(_lnspec) if _lnspec else None
 
     if (not _itembase or not _locationbase or
         not _itemdefs or not _locationdefs or

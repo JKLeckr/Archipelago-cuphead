@@ -77,7 +77,7 @@ class CupheadWorld(CachedRuleBuilderWorld):
     game: ClassVar[str] = GAME_NAME # type: ignore
     web: ClassVar[WebWorld] = CupheadWebWorld()
     options_dataclass: ClassVar[type[PerGameCommonOptions]] = CupheadOptions
-    options: CupheadOptions # ty: ignore[invalid-mutable-override] # type: ignore
+    options: CupheadOptions # ty: ignore[incompatible-mutable-override] # type: ignore
     origin_region_name: str = "Start"
 
     required_client_version: tuple[int, int, int] = (0, 6, 7)
@@ -91,7 +91,7 @@ class CupheadWorld(CachedRuleBuilderWorld):
     item_names: ClassVar[set[str]] = set(idef.items_all.keys())
     location_names: ClassVar[set[str]] = set(ld.locations_all.keys())
 
-    settings: CupheadSettings # type: ignore  # ty: ignore[invalid-attribute-override]
+    settings: CupheadSettings # type: ignore  # ty: ignore[incompatible-attribute-override]
 
     item_mapping: ClassVar[dict[str, str]] = {
         itemnames.item_coin2: itemnames.item_coin,

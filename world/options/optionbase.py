@@ -70,7 +70,7 @@ class ChoiceEx(Choice):
 
 class ConstOption(Option[Any], Generic[T]):
     value: T
-    default: Any = 0  # ty: ignore[invalid-attribute-override]  # pyrefly: ignore[bad-override]
+    default: Any = 0  # ty: ignore[incompatible-attribute-override]  # pyrefly: ignore[bad-override]
     visibility = Visibility.none
 
     def __init__(self) -> None:
@@ -89,7 +89,7 @@ class ConstOption(Option[Any], Generic[T]):
 
 class ConstNumericOption(NumericOption):
     value: int
-    default: int = 0  # ty: ignore[invalid-attribute-override]  # pyrefly: ignore[bad-override]
+    default: int = 0  # ty: ignore[incompatible-attribute-override]  # pyrefly: ignore[bad-override]
     visibility = Visibility.none
 
     def __init__(self) -> None:
@@ -114,7 +114,7 @@ class ConstToggle(ConstNumericOption):
         return "Yes" if value != 0 else "No"
 
     @override
-    def __hash__(self) -> int:  # ty: ignore[invalid-attribute-override]
+    def __hash__(self) -> int:
         return hash(self.value)
 
 class LevelDict(OptionDict):

@@ -183,8 +183,8 @@ def main() -> None:
     spec = importlib.util.spec_from_file_location(APWORLD_FVER_MOD, file_path)
     module = importlib.util.module_from_spec(spec) if spec else None
 
-    if spec and module:
-        spec.loader.exec_module(module) # type: ignore  # ty: ignore[unresolved-attribute]
+    if spec and spec.loader is not None and module:
+        spec.loader.exec_module(module)
     else:
         raise ImportError("Could not import the fver module.")
 
