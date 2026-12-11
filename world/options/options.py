@@ -550,7 +550,6 @@ class LevelShuffleSeed(FreeText, NamedOption):
 
 class LogicMode(EnumOption[e.LogicMode], Choice, NamedOption):
     """
-    -HARD LOGIC WORKS, BUT IS INCOMPLETE-
     Set the logic mode.
     Hard: Use more difficult logic that may require more skillful actions without specific items.
     """
