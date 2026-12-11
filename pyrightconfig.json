@@ -10,7 +10,7 @@
 
   "deprecateTypingAliases": true,
 
-  "pythonVersion": "3.11",
+  "pythonVersion": "3.12",
   "pythonPlatform": "Windows",
   "stubPath": "./typings",
 
