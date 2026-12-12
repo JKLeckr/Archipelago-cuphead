@@ -1,8 +1,6 @@
 ### Copyright 2025-2026 JKLeckr
 ### SPDX-License-Identifier: MPL-2.0
 
-from typing import Union  # type: ignore
-
 import settings
 
 from .. import varis
@@ -10,10 +8,10 @@ from .. import varis
 
 class CupheadSettings(settings.Group):
     class Debug(int):
-        """Debug mode."""
+        """Debug mode bits"""
 
     ## A bitwise integer that sets specific debug flags.
-    debug: Union[Debug, int] = 0  # type: ignore  # noqa: UP007
+    debug: Debug | int = 0
 
     def is_debug_bit_on(self, bit: int) -> bool:
         """

@@ -72,6 +72,18 @@ class ContractRequirementsIsle3(Range, NamedOption):
     range_end = 10
 
 
+class DlcCactusGirlQuestBossReq(Range, NamedOption):
+    """
+    Internal. Set during generation.
+    Number of bosses needed to be defeated as chalice to
+    complete the Cactus Girl Quest.
+    """
+    name = "cactus_girl_quest_bossreq"
+    visibility = Visibility.none
+    range_start = 0
+    range_end = 25
+
+
 class FillerItemWeights(Option[dict[str, int]], NamedOption):
     """
     Internal. Set during generation.

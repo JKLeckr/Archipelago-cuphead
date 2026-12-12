@@ -73,6 +73,7 @@ class CupheadOptions(PerGameCommonOptions):
     coin_amounts: iodefs.CoinAmounts
     contract_requirements_isle2: iodefs.ContractRequirementsIsle2
     contract_requirements_isle3: iodefs.ContractRequirementsIsle3
+    dlc_cactusgirl_quest_bossreq: iodefs.DlcCactusGirlQuestBossReq
     filler_item_weights: iodefs.FillerItemWeights
     shop_map: iodefs.ShopMap
     test_overrides: iodefs.TestOverrides

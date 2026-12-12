@@ -82,11 +82,14 @@ def create_region(world: "CupheadWorld", regc: RegionData, locset: set[str] | No
                 if loc_name not in locset:
                     locset.add(loc_name)
                 else:
-                    print(f"WARNING: '{loc_name}' already was registered!")
+                    print(f"[{world.player}] [regioncomp] WARNING: '{loc_name}' already was registered!")
             #print(location.name)
             region.locations.append(location)
         elif world.settings.is_debug_bit_on(1):
-            print(f"Skipping location '{loc_name}' for '{regc.name}' as it does not exist for this configuration.")
+            print(
+                f"[{world.player}] [regioncomp] Skipping location '{loc_name}' for '{regc.name}'"
+                " as it does not exist for this configuration."
+            )
 
     multiworld.regions.append(region)
 
@@ -115,7 +118,7 @@ def connect_region_targets(world: "CupheadWorld", regc: RegionData, locset: set[
             if target.depends(world.options):
                 connect_target(world, regc.name, target, locset)
             elif world.settings.is_debug_bit_on(1):
-                print(f"Skipping Target {target.name}")
+                print(f"[{world.player}] [regioncomp] Skipping Target {target.name}")
         else:
             print(f"WARNING: For '{regc.name}': a target is None!")
 
@@ -129,9 +132,9 @@ def create_regions(world: "CupheadWorld") -> None:
             if regc.depends(world.options):
                 create_region(world, regc)
             elif world.settings.is_debug_bit_on(1):
-                print("Skipping Region "+regc.name)
+                print(f"[{world.player}] [regioncomp] Skipping Region {regc.name}")
         else:
-            print(f"WARNING: For '{compile_regions}': region is None!")
+            print(f"[{world.player}] [regioncomp] WARNING: For '{compile_regions}': region is None!")
 
     # Connect Region Targets
     freemove_isles = world.options.freemove_isles.bvalue

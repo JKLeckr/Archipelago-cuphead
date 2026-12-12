@@ -4,6 +4,7 @@
 from random import Random
 from typing import TYPE_CHECKING
 
+from ..enums import GameMode
 from ..names import itemnames
 
 if TYPE_CHECKING:
@@ -28,6 +29,12 @@ def _set_contract_requirements(options_ref: "CupheadOptions") -> None:
 
     options_ref.contract_requirements_isle2.value = die1
     options_ref.contract_requirements_isle3.value = die2
+
+
+def _set_dlc_cactus_girl_quest_bossreq(options_ref: "CupheadOptions") -> None:
+    _boss_count = 6 if (options_ref.mode & GameMode.DLC_ISLE4_ONLY) > 0 else 25
+
+    options_ref.dlc_cactusgirl_quest_bossreq.value = _boss_count
 
 
 def _set_filler_item_weights(options_ref: "CupheadOptions", player: int, player_name: str) -> None:
@@ -105,6 +112,7 @@ def resolve_dependent_options(world: "CupheadWorld") -> None:
         options.start_maxhealth_p2.value = options.start_maxhealth.value
     _set_coin_amounts(options)
     _set_contract_requirements(options)
+    _set_dlc_cactus_girl_quest_bossreq(options)
     _set_filler_item_weights(options, world.player, world.player_name)
     _set_trap_item_weights(options, world.player, world.player_name)
     _set_shop_map(options)
