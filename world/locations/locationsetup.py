@@ -132,10 +132,15 @@ def setup_dlc_locations(locations_ref: dict[str,LocationData], options: CupheadO
             locations_ref.update(ld.location_level_dlc_tutorial)
         setup_dlc_chalice_locations(locations_ref, options)
     if (options.dlc_kingsleap.evalue & ChessCastleMode.INCLUDE_ALL) != ChessCastleMode.INCLUDE_ALL:
-        _kingsleap_locs = [x for x in [
-            *ld.location_level_dlc_chesscastle.keys(), *ld.location_level_dlc_chesscastle_dlc_chaliced.keys()
-        ] if x in locations_ref]
-        for loc in ld.location_level_dlc_chesscastle.keys():
+        _kingsleap_locs = [
+            x for x in [
+                *ld.location_level_dlc_chesscastle.keys(),
+                *ld.location_level_dlc_chesscastle_dlc_chaliced.keys(),
+                *ld.location_level_dlc_chesscastle_phases.keys()
+            ]
+            if x in locations_ref
+        ]
+        for loc in _kingsleap_locs:
             if (
                 (
                     # No gauntlet
