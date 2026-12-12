@@ -93,6 +93,12 @@ def set_quest_rules(world: "CupheadWorld") -> None:
         rr.add_item_rule(locationnames.loc_quest_pacifist, itemnames.item_event_pacifist, 6)
     if options.music_quest.bvalue:
         rr.add_item_rule(locationnames.loc_quest_music, itemnames.item_event_ludwig)
+    if options.dlc_cactusgirl_quest.bvalue:
+        rr.add_item_rule(
+            locationnames.loc_dlc_quest_cactusgirl,
+            itemnames.item_event_dlc_boss_chaliced,
+            options.dlc_cactusgirl_quest_bossreq.value
+        )
 
 def set_level_rules(world: "CupheadWorld") -> None:
     w = world
